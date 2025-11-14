@@ -1,4 +1,8 @@
 package com.example.dagger2sample
 
-class Engine {
+import javax.inject.Inject
+
+
+class Engine @Inject constructor(){
+
 }
