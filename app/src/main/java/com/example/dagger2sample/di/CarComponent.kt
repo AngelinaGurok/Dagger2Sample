@@ -5,7 +5,7 @@ import com.example.dagger2sample.MainActivity
 import dagger.Component
 
 // "the injector"
-@Component
+@Component (modules = [WheelsModule::class])
 interface CarComponent {
     // we don't need method which will return our car object, but
     // we need method which will get activity and inject the member
