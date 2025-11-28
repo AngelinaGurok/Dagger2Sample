@@ -18,6 +18,7 @@ class Car @Inject constructor( _wheels: Wheels){
     }
 
     public fun drive(){
+        engine.start()
         Log.d(TAG, "driving...")
     }
 }
