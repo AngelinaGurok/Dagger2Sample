@@ -10,7 +10,7 @@ import com.example.dagger2sample.di.DaggerCarComponent
 import javax.inject.Inject
 
 class MainActivity : AppCompatActivity() {
-    //field car will be created by dagger, so we need
+    // field car will be created by dagger, so we need
     // to change CarComponent realisation
     @Inject lateinit var car: Car
 
@@ -28,8 +28,8 @@ class MainActivity : AppCompatActivity() {
 
         // this is our current activity and here we have variable car which is annotated with
         // @Inject and dagger knows how he should create Car object
-        //main benefit is that we can have lots of members in this activity,
-        //but will call only one method (for one activity) to init all of them
+        // main benefit is that we can have lots of members in this activity,
+        // but will call only one method (for one activity) to init all of them
         component.inject(this)
 
         car.drive()

@@ -3,14 +3,19 @@ package com.example.dagger2sample
 import android.util.Log
 import javax.inject.Inject
 
-class Car @Inject constructor(_engine: Engine, _wheels: Wheels){
+class Car @Inject constructor( _wheels: Wheels){
 
     companion object{
         private const val TAG= "Car"
     }
 
-    private var engine = _engine
+    @Inject public lateinit var engine: Engine
     private var wheels = _wheels
+
+    @Inject
+    public fun enableRemote(remote: Remote){
+        remote.setListener(this)
+    }
 
     public fun drive(){
         Log.d(TAG, "driving...")
