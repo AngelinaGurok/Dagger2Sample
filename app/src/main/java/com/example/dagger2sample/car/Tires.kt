@@ -1,4 +1,4 @@
-package com.example.dagger2sample
+package com.example.dagger2sample.car
 
 import android.util.Log
 

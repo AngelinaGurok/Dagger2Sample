@@ -5,8 +5,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.dagger2sample.di.CarComponent
+import com.example.dagger2sample.car.Car
 import com.example.dagger2sample.di.DaggerCarComponent
+import com.example.dagger2sample.di.DieselEngineModule
 import javax.inject.Inject
 
 class MainActivity : AppCompatActivity() {
@@ -24,7 +25,9 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        val component = DaggerCarComponent.create()
+        val component = DaggerCarComponent.builder()
+            .dieselEngineModule(DieselEngineModule(100))
+            .build()
 
         // this is our current activity and here we have variable car which is annotated with
         // @Inject and dagger knows how he should create Car object

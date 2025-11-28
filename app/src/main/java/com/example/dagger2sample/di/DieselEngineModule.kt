@@ -1,11 +1,10 @@
 package com.example.dagger2sample.di
 
-import com.example.dagger2sample.DieselEngine
-import com.example.dagger2sample.Engine
+import com.example.dagger2sample.car.DieselEngine
+import com.example.dagger2sample.car.Engine
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
-
 
 
 //We can use this method of DI, but we can make it much shorter
@@ -20,8 +19,10 @@ class DieselEngineModule {
 //    }
 }*/
 @Module
-abstract class DieselEngineModule{
+class DieselEngineModule(private var horsePower: Int){
 
-    @Binds
-    abstract fun bindDieselEngine(dieselEngine: DieselEngine) : Engine
+    @Provides
+    fun provideDieselEngine() : Engine{
+        return DieselEngine(horsePower)
+    }
 }
