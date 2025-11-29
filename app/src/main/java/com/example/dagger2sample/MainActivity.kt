@@ -26,7 +26,8 @@ class MainActivity : AppCompatActivity() {
         }
 
         val component = DaggerCarComponent.builder()
-            .dieselEngineModule(DieselEngineModule(100))
+            .horsePower(100)
+            .engineCapacity(1400)
             .build()
 
         // this is our current activity and here we have variable car which is annotated with
