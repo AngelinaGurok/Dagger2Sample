@@ -11,6 +11,10 @@ import javax.inject.Named
 interface CarComponent {
     fun inject(mainActivity: MainActivity)
 
+    //created interface Builder where we define methods which should be
+    //available - we created build method which returns CarComponent
+    //and added horsePower and engineCapacity which return Builder
+    //so we can call them one after another. !!!And PetrolEngineModule is still abstract
     @Component.Builder
     interface Builder{
         @BindsInstance
