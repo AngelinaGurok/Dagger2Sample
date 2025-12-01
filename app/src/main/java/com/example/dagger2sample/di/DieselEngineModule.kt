@@ -22,6 +22,11 @@ class DieselEngineModule {
 class DieselEngineModule(private var horsePower: Int){
 
     @Provides
+    fun provideHorsePower(): Int{
+        return horsePower
+    }
+
+    @Provides
     fun provideDieselEngine() : Engine{
         return DieselEngine(horsePower)
     }

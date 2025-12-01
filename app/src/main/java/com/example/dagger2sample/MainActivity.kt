@@ -6,7 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.dagger2sample.car.Car
-import com.example.dagger2sample.di.DaggerActivityComponent
+import com.example.dagger2sample.di.DieselEngineModule
 import javax.inject.Inject
 
 class MainActivity : AppCompatActivity() {
@@ -26,16 +26,8 @@ class MainActivity : AppCompatActivity() {
         }
 
 
-        val component = DaggerActivityComponent.builder()
-            .horsePower(120)
-            .engineCapacity(1400)
-            .appComponent((application as App).getComponent())
-            .build()
+        val component = (application as App).getComponent().getActivityComponent(DieselEngineModule(120))
 
-        // this is our current activity and here we have variable car which is annotated with
-        // @Inject and dagger knows how he should create Car object
-        // main benefit is that we can have lots of members in this activity,
-        // but will call only one method (for one activity) to init all of them
 
         component.inject(this)
 
