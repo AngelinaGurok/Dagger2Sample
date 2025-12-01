@@ -26,7 +26,11 @@ class MainActivity : AppCompatActivity() {
         }
 
 
-        val component = (application as App).getComponent().getActivityComponent(DieselEngineModule(120))
+        val component = (application as App).getComponent()
+            .getActivityComponentBuilder()
+            .engineCapacity(1200)
+            .horsePower(120)
+            .build()
 
 
         component.inject(this)

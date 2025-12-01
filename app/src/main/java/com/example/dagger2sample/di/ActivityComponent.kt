@@ -9,14 +9,14 @@ import javax.inject.Named
 
 // "the injector"
 @PerActivity //because Driver is a singleton
-@Subcomponent (modules = [WheelsModule::class, DieselEngineModule::class])
+@Subcomponent (modules = [WheelsModule::class, PetrolEngineModule::class])
 interface ActivityComponent {
     fun inject(mainActivity: MainActivity)
 
     fun getCar(): Car
 
 
-    /*@Component.Builder
+    @Subcomponent.Builder
     interface Builder{
         @BindsInstance
         fun horsePower(@Named("horse power") horsePower: Int) : Builder
@@ -24,8 +24,6 @@ interface ActivityComponent {
         @BindsInstance
         fun engineCapacity(@Named("engine capacity") engineCapacity: Int) : Builder
 
-
-        fun appComponent(component: AppComponent): Builder
         fun build(): ActivityComponent
-    }*/
+    }
 }
