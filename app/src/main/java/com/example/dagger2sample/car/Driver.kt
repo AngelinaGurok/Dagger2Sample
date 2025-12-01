@@ -4,5 +4,5 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class Driver {
+class Driver (public var name: String){
 }

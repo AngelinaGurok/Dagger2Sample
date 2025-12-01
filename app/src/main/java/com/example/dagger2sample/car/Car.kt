@@ -21,6 +21,6 @@ class Car @Inject constructor(newWheels: Wheels, private var driver: Driver){
 
     public fun drive(){
         engine.start()
-        Log.d(TAG, "$driver drives car $this")
+        Log.d(TAG, "$driver ${driver.name} drives car $this")
     }
 }
