@@ -2,16 +2,14 @@ package com.example.dagger2sample.di
 
 import com.example.dagger2sample.MainActivity
 import com.example.dagger2sample.car.Car
-import com.example.dagger2sample.car.DieselEngine
 import dagger.BindsInstance
 import dagger.Component
 import javax.inject.Named
-import javax.inject.Singleton
 
 // "the injector"
-@Singleton //because Driver is a singleton
-@Component (modules = [WheelsModule::class, PetrolEngineModule::class])
-interface CarComponent {
+@PerActivity //because Driver is a singleton
+@Component (dependencies = [AppComponent::class], modules = [WheelsModule::class, PetrolEngineModule::class])
+interface ActivityComponent {
     fun inject(mainActivity: MainActivity)
 
     fun getCar(): Car
@@ -28,6 +26,8 @@ interface CarComponent {
         @BindsInstance
         fun engineCapacity(@Named("engine capacity") engineCapacity: Int) : Builder
 
-        fun build(): CarComponent
+
+        fun appComponent(component: AppComponent): Builder
+        fun build(): ActivityComponent
     }
 }

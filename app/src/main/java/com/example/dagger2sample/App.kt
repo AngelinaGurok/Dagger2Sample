@@ -1,19 +1,17 @@
 package com.example.dagger2sample
 
 import android.app.Application
-import com.example.dagger2sample.di.CarComponent
-import com.example.dagger2sample.di.DaggerCarComponent
+import com.example.dagger2sample.di.ActivityComponent
+import com.example.dagger2sample.di.AppComponent
+import com.example.dagger2sample.di.DaggerAppComponent
 
 class App : Application() {
-    private lateinit var component: CarComponent
+    private lateinit var component: AppComponent
     override fun onCreate() {
         super.onCreate()
-        component = DaggerCarComponent.builder()
-            .horsePower(120)
-            .engineCapacity(1000)
-            .build()
+        component = DaggerAppComponent.create()
     }
-    fun getComponent(): CarComponent{
+    fun getComponent(): AppComponent{
         return component
     }
 }

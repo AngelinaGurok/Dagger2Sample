@@ -1,8 +1,10 @@
 package com.example.dagger2sample.car
 
 import android.util.Log
+import com.example.dagger2sample.di.PerActivity
 import javax.inject.Inject
 
+@PerActivity
 class Car @Inject constructor(newWheels: Wheels, private var driver: Driver){
 
     companion object{

@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.dagger2sample.car.Car
+import com.example.dagger2sample.di.DaggerActivityComponent
 import javax.inject.Inject
 
 class MainActivity : AppCompatActivity() {
@@ -24,8 +25,12 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        val component = (application as App).getComponent()
 
+        val component = DaggerActivityComponent.builder()
+            .horsePower(120)
+            .engineCapacity(1400)
+            .appComponent((application as App).getComponent())
+            .build()
 
         // this is our current activity and here we have variable car which is annotated with
         // @Inject and dagger knows how he should create Car object
