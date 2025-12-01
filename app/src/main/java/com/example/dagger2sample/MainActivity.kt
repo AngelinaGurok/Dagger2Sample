@@ -6,8 +6,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.dagger2sample.car.Car
-import com.example.dagger2sample.di.DaggerCarComponent
-import com.example.dagger2sample.di.DieselEngineModule
 import javax.inject.Inject
 
 class MainActivity : AppCompatActivity() {
@@ -26,10 +24,8 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        val component = DaggerCarComponent.builder()
-            .horsePower(100)
-            .engineCapacity(1400)
-            .build()
+        val component = (application as App).getComponent()
+
 
         // this is our current activity and here we have variable car which is annotated with
         // @Inject and dagger knows how he should create Car object
@@ -37,22 +33,6 @@ class MainActivity : AppCompatActivity() {
         // but will call only one method (for one activity) to init all of them
 
         component.inject(this)
-
-        //if we comment line component.inject(this) and
-        // car1.drive()
-        // car2.drive()
-        //and add:
-
-        /*val newComponent = DaggerCarComponent.builder()
-            .horsePower(200)
-            .engineCapacity(1600)
-            .build()
-
-        component.getCar().drive()
-        newComponent.getCar().drive()*/
-
-        //here we will ger 2 different instances of drivers (we have different components)
-        //@Singleton works only in the same components
 
         car1.drive()
         car2.drive()
