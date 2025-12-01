@@ -27,10 +27,7 @@ class MainActivity : AppCompatActivity() {
 
 
         val component = (application as App).getComponent()
-            .getActivityComponentBuilder()
-            .engineCapacity(1200)
-            .horsePower(120)
-            .build()
+            .getActivityComponentFactory().create(120, 1200)
 
 
         component.inject(this)
