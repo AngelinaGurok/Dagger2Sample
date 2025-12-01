@@ -5,6 +5,7 @@ import com.example.dagger2sample.car.Tires
 import com.example.dagger2sample.car.Wheels
 import dagger.Module
 import dagger.Provides
+import javax.inject.Singleton
 
 @Module
 class WheelsModule {
@@ -14,6 +15,7 @@ class WheelsModule {
             return Rims()
         }
 
+        @Singleton
         @Provides
         fun provideTires(): Tires {
             val tires = Tires()

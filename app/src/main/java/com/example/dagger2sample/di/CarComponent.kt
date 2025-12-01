@@ -1,15 +1,20 @@
 package com.example.dagger2sample.di
 
 import com.example.dagger2sample.MainActivity
+import com.example.dagger2sample.car.Car
 import com.example.dagger2sample.car.DieselEngine
 import dagger.BindsInstance
 import dagger.Component
 import javax.inject.Named
+import javax.inject.Singleton
 
 // "the injector"
+@Singleton //because Driver is a singleton
 @Component (modules = [WheelsModule::class, PetrolEngineModule::class])
 interface CarComponent {
     fun inject(mainActivity: MainActivity)
+
+    fun getCar(): Car
 
     //created interface Builder where we define methods which should be
     //available - we created build method which returns CarComponent

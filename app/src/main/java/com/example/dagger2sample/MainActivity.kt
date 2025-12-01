@@ -13,7 +13,8 @@ import javax.inject.Inject
 class MainActivity : AppCompatActivity() {
     // field car will be created by dagger, so we need
     // to change CarComponent realisation
-    @Inject lateinit var car: Car
+    @Inject lateinit var car1: Car
+    @Inject lateinit var car2: Car
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,8 +35,26 @@ class MainActivity : AppCompatActivity() {
         // @Inject and dagger knows how he should create Car object
         // main benefit is that we can have lots of members in this activity,
         // but will call only one method (for one activity) to init all of them
+
         component.inject(this)
 
-        car.drive()
+        //if we comment line component.inject(this) and
+        // car1.drive()
+        // car2.drive()
+        //and add:
+
+        /*val newComponent = DaggerCarComponent.builder()
+            .horsePower(200)
+            .engineCapacity(1600)
+            .build()
+
+        component.getCar().drive()
+        newComponent.getCar().drive()*/
+
+        //here we will ger 2 different instances of drivers (we have different components)
+        //@Singleton works only in the same components
+
+        car1.drive()
+        car2.drive()
     }
 }
